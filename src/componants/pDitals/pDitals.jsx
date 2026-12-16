@@ -10,10 +10,12 @@ export default function PDitals() {
 const [det, setDet] = useState({})
 let {id} = useParams()
 
+const [loaded, setLoaded] = useState(false)
 function getD(){
   axios.get(`https://ecommerce.routemisr.com/api/v1/products/${id}`)
   .then((data)=>setDet(data.data.data))
   .catch((error)=>console.log(error))
+  .finally(()=>setLoaded(true))
 }
 console.log(det)
  
@@ -36,15 +38,7 @@ useEffect(() => {
 }, []);
 console.log(id)
 
-const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  } ,  3000   ); 
-
-  return () => clearTimeout(timer);
-}, []);
 
 const { addToCart} =useContext (cartContext)
 const {setNoumber} = useContext (cartContext)
@@ -62,7 +56,7 @@ console.log(det.id)
   return (
 
 <div>
-    { isVisible?   <Lodar/>  :  
+    { !loaded?   <Lodar/>  :  
       <div className="mt-6">
       <div className='container12 '>
       

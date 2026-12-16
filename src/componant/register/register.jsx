@@ -2,7 +2,6 @@ import{ useEffect, useState } from 'react'
 import { useFormik } from 'formik';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import Lodar from '../../componants/lodar/lodar';
 
 
 
@@ -97,21 +96,12 @@ const allIsDone = ()=>
 window.addEventListener('done',allIsDone)
 
 
-const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  }, 5000); 
-
-  return () => clearTimeout(timer);
-}, []);
 
 
   return (
 
 <div>
-    { isVisible?   <Lodar/>  :  
  <section className="form-page">
             <h1 className="form-title">register now</h1>
 
@@ -155,7 +145,6 @@ useEffect(() => {
             <button type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Register</button>
             </form>
         </section>
- }
   </div>
   )
 }

@@ -4,38 +4,26 @@ import axios from 'axios'
 import Lodar from '../lodar/lodar'
 export default function Categories() {
   const [slid, setSlid] = useState([])
+  const [loaded, setLoaded] = useState(false)
   function set(){
-
-  
     axios.get(`https://ecommerce.routemisr.com/api/v1/categories`)
-  
     .then((data) => setSlid(data.data.data))
     .catch((err) => console.log(err))
-  
-  
+    .finally(() => setLoaded(true))
   }
-  console.log(slid)
    
   useEffect(() => {
     set()
   
   
   }, []);
-  const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  }, 5000); 
-
-  return () => clearTimeout(timer);
-}, []);
 
   return (
 
 
     <div>
-    { isVisible?   <Lodar/>  :  
+    { !loaded ?   <Lodar/>  :  
 
     <div className=' container1'>
       <h1 className="sr-only">Categories</h1>

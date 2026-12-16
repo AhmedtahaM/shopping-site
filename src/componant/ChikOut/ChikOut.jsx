@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useFormik } from 'formik';
-import Lodar from '../../componants/lodar/lodar';
 
 function ChikOut() {
     // Online payment is not connected yet, so submitting only shows a notice.
@@ -76,21 +75,12 @@ const allIsDone = ()=>
 window.addEventListener('done',allIsDone)
 
 
-const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  }, 1000); 
-
-  return () => clearTimeout(timer);
-}, []);
 
 
   return (
 
 <div>
-    { isVisible?   <Lodar/>  :  
  <section className="form-page">
             <h1 className="form-title">Checkout</h1>
 
@@ -123,7 +113,6 @@ useEffect(() => {
             <button type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Place order</button>
             </form>
         </section>
- }
   </div>
   )
 }

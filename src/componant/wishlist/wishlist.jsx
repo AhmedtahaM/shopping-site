@@ -19,11 +19,13 @@ let nave=    useNavigate()
 
     const [loaded, setLoaded] = useState(false)
     async function get(){
+    try {
     let {data} = await  getwish();
-    setData(data.data);
+    setData(data?.data ?? []);
+    } finally {
     setLoaded(true)
     }
-    console.log(data)
+    }
     useEffect(() => {
         get()
     }, [])
@@ -36,19 +38,11 @@ await  remove(id);
 nave("/Wishlist.")
 }
  
-const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  }, 5000); 
-
-  return () => clearTimeout(timer);
-}, []);
 
     return (
 <div>
-    { isVisible?   <Lodar/>  :  
+    { !loaded?   <Lodar/>  :  
 
         <div className="container1 bg-slate-200 ">
             <h1 className="sr-only">Wish list</h1>

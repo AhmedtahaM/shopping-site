@@ -3,7 +3,6 @@ import { useFormik } from 'formik';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { acountContext } from '../../Context/AcountContext';
-import Lodar from '../../componants/lodar/lodar';
 
 
 
@@ -88,22 +87,12 @@ onSubmit:handleLogin
 
 
 
-const [isVisible, setIsVisible] = useState(true);
 
-useEffect(() => {
-  const timer = setTimeout(() => {
-    setIsVisible(false);
-  }, 5000); 
-
-  return () => clearTimeout(timer);
-}, []);
 
 
   return (
 
 <div>
-    { isVisible?   <Lodar/>  :  
-
 <section className="form-page">
             <h1 className="form-title">login</h1>
 
@@ -131,8 +120,6 @@ useEffect(() => {
             </form>
 
         </section>
-
- }
   </div>
   )
 }

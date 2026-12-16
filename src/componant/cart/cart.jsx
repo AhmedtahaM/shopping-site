@@ -15,12 +15,14 @@ const {addCount} = useContext (cartContext)
 const {setNoumber} = useContext (cartContext)
 let navigate =   useNavigate()
  async function getTcart(){
+try {
 let {data}=  await getcart()
-setData(data.data);
-setAllData(data.data.products)
-setNombCart(data.numOfCartItems)
+setData(data?.data ?? {});
+setAllData(data?.data?.products ?? [])
+setNombCart(data?.numOfCartItems ?? 0)
+} finally {
 setLoaded(true)
-console.log(data. cartId);
+}
 }
 
 console.log(data)
@@ -55,19 +57,10 @@ async function add (id,count) {
  
   
 }
-  const [isVisible, setIsVisible] = useState(true);
 
-  useEffect(() => {
- 
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-    },3000); 
-
-    return () => clearTimeout(timer);
-  }, []);
   return (
     <div className=''>
-{isVisible ? <div>  <Lodar/>  </div>
+{!loaded ? <div>  <Lodar/>  </div>
 :
 <div>
 
