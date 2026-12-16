@@ -61,6 +61,7 @@ useEffect(() => {
 
   return (
     <div>
+<div className="hidden sm:block">
  <Slider {...settings}>
 { slid.map((category)=> 
   
@@ -73,6 +74,16 @@ useEffect(() => {
 
 
     </Slider>
+</div>
+
+    <div className="grid grid-cols-2 gap-3 p-2 sm:hidden">
+      {slid.map((category) =>
+        <div key={category._id} className="flex flex-col rounded bg-white overflow-hidden shadow-sm">
+          <img src={category.image} alt={category.name} loading="lazy" className="w-full h-32 object-cover" />
+          <h3 className="p-2 text-center text-base font-semibold break-words">{category.name}</h3>
+        </div>
+      )}
+    </div>
 
     </div>
   )
