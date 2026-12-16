@@ -63,6 +63,7 @@ let x= createBrowserRouter(
     { path: 'Wishlist.',element: <ProtectedRoute>
   <Lodarwish/>
     </ProtectedRoute>},
+    { path: 'Brands',element: <Brandes/>},
     { path: 'Brandes',element: <Brandes/>},
     { path: 'ChikOut',element: <ProtectedRoute>
   <ChikOut/>

@@ -25,29 +25,29 @@ export default function Slider2() {
     <div className="inear ">
       <div className=" flex lg:flex-row flex-col" >
       <div  className='container12  ' >
-       <Slider {...settings}  className=' w-1/2 ms-40'><div className=' '>
+       <Slider {...settings}  className=' w-full md:w-1/2 md:ms-40'><div className=' '>
       
-       <img src={img1} className='w-100' alt="img1"/>
+       <img src={img1} className='w-100' alt="Fresh cart banner 1"/>
       </div>
       
       <div>
-        <img src={img2}className='w-100' alt="img2"/>
+        <img src={img2} className='w-100' alt="Fresh cart banner 2" loading="lazy"/>
       </div>
       <div>
-        <img src={img3}className='w-100' alt="img3"/>
+        <img src={img3} className='w-100' alt="Fresh cart banner 3" loading="lazy"/>
       </div>
       
 
     </Slider>
 </div>
 
-  <div className=' container1 w-96'>
+  <div className=' container1 w-full md:w-96'>
 
       <div>
-        <img src={img5} alt="img5"/>
+        <img src={img5} alt="Fresh cart offer 1" loading="lazy"/>
       </div>
       <div>
-        <img src={img6} alt="img6"/>
+        <img src={img6} alt="Fresh cart offer 2" loading="lazy"/>
       </div>
     
     </div>

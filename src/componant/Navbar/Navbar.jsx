@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import "./Navbar.css"
 import { NavLink, Link, useNavigate } from "react-router-dom";
 import { acountContext } from "../../Context/AcountContext";
@@ -34,6 +34,28 @@ window.addEventListener(' ',changeSize)
 
 
     let [menuOpen, setMenuOpen] = useState(true);
+    const menuButtonRef = useRef(null)
+    const menuListRef = useRef(null)
+
+    // close the phone menu when the visitor taps outside it
+    useEffect(() => {
+        function closeIfOutside(e) {
+            const inButton = menuButtonRef.current && menuButtonRef.current.contains(e.target)
+            const inList = menuListRef.current && menuListRef.current.contains(e.target)
+            if (!inButton && !inList) setMenuOpen(true)
+        }
+        document.addEventListener('mousedown', closeIfOutside)
+        document.addEventListener('touchstart', closeIfOutside)
+        return () => {
+            document.removeEventListener('mousedown', closeIfOutside)
+            document.removeEventListener('touchstart', closeIfOutside)
+        }
+    }, [])
+
+    // close the phone menu after a link or button inside it is tapped
+    function closeAfterTap(e) {
+        if (e.target.closest('a, button')) setMenuOpen(true)
+    }
     return (
         <nav  className={NavBar ? 'scrole':"noScrole"}>
             <ul className="">
@@ -42,7 +64,7 @@ window.addEventListener(' ',changeSize)
                     <Link className=" text-3xl font-bold ps-2  start-0 inline text-black" to=""> <i className="fa-solid fa-cart-shopping text-green-800" />fresh cart</Link>
                 </li>
             </ul>
-            <div className="menu   flex lg:hidden   "
+            <div className="menu   flex lg:hidden   " ref={menuButtonRef}
                 onClick={() => {
                     setMenuOpen(!menuOpen)
                 }}
@@ -51,8 +73,8 @@ window.addEventListener(' ',changeSize)
                 <span></span>
                 <span></span>
             </div >
-            <div className=" row1  ps-32">
-            <ul className={menuOpen ? "hidden lg:flex " : " "}>
+            <div className=" row1  ps-4 lg:ps-32">
+            <ul ref={menuListRef} onClick={closeAfterTap} className={menuOpen ? "hidden lg:flex " : " "}>
 
 
 {token ? <>
@@ -69,10 +91,10 @@ window.addEventListener(' ',changeSize)
     <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="prodact">Product</NavLink>
 </li>
 <li>
-    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Categories">Catrgories</NavLink>
+    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Categories">Categories</NavLink>
 </li>
 <li>
-    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Brandes">Brandes</NavLink>
+    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Brands">Brands</NavLink>
 </li>
 
 <li className="lg:ms-96  row1 flex-row">
