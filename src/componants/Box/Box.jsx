@@ -10,7 +10,6 @@ const callApi = async (values) =>{
 try{
 
   const{data} =await axios.put (`https://ecommerce.routemisr.com/api/v1/auth/resetPassword`,values);
-  console.log(data);
   navigate("/");
 }catch(error){
   console.log(error);
@@ -24,7 +23,6 @@ try{
 // });
 
 function validateAllInput(values){
-  console.log(values)
   let errors = {};
 
 
@@ -70,10 +68,10 @@ const resetp = useFormik({
         </div>
         <div className="form-field">
           <label htmlFor="newPassword" className="form-label">password :</label>
-          <input type="text" id="newPassword" className="form-input" name="newPassword" placeholder="" onChange={resetp.handleChange} onBlur={resetp.handleBlur} />
+          <input type="password" id="newPassword" className="form-input" name="newPassword" placeholder="" autoComplete="new-password" onChange={resetp.handleChange} onBlur={resetp.handleBlur} />
           {resetp.errors.newPassword && resetp.touched.newPassword && <span className="form-error">{resetp.errors.newPassword}</span>}
         </div>
-        <button className="form-btn" type='submit'>Send code</button>
+        <button className="form-btn" type='submit'>Reset password</button>
     </form>
  </div>
   )
