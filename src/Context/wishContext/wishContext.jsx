@@ -5,19 +5,20 @@ export  const  Wishcontext=createContext()
 
 function WishContextProvider(props){
     
-let headers = { token: localStorage.getItem('token') };
+const getHeaders = () => ({ token: localStorage.getItem('token') });
     function addToWish(productId) {
-        return axios.post('https://ecommerce.routemisr.com/api/v1/wishlist', { productId }, { headers })
+        if (!localStorage.getItem('token')) { window.location.href = '/login'; return new Promise(() => {}); }
+        return axios.post('https://ecommerce.routemisr.com/api/v1/wishlist', { productId }, { headers: getHeaders() })
         .then((response) => response)
         .catch((error) => error);
     }
     async  function getwish (){
-        return await axios.get('https://ecommerce.routemisr.com/api/v1/wishlist', { headers })
+        return await axios.get('https://ecommerce.routemisr.com/api/v1/wishlist', { headers: getHeaders() })
        .then((data) =>  data)  .catch((error) => error);
        
     }
     function remove(id){
-        return axios.delete(`https://ecommerce.routemisr.com/api/v1/wishlist/${id}`, { headers })
+        return axios.delete(`https://ecommerce.routemisr.com/api/v1/wishlist/${id}`, { headers: getHeaders() })
        .then((response) => response).catch((error) => error);
     }
     return(

@@ -42,38 +42,28 @@ function App() {
 let x= createBrowserRouter(
 [
   { path: '', element: <Layout/>, children:[
-    {index: true ,element: <ProtectedRoute>
-      <Home/>
-    </ProtectedRoute>
+    {index: true ,element: <Home/>
       
      },
 
     { path: 'cart',element: <ProtectedRoute>
       <Cart/>
     </ProtectedRoute>},
-    { path: 'prodactDitals/:id',element: <ProtectedRoute>
-      <PDitals/>
-    </ProtectedRoute>},
+    { path: 'prodactDitals/:id',element: <PDitals/>},
     { path: 'cart.',element: <ProtectedRoute>
       <Lodar2/>
     </ProtectedRoute>},
 
 
-    { path: 'prodact',element: <ProtectedRoute>
-  <ProdactHome/>
-    </ProtectedRoute>},
+    { path: 'prodact',element: <ProdactHome/>},
     { path: 'Wishlist',element: <ProtectedRoute>
 <Wishlist/>
     </ProtectedRoute>},
-    { path: 'Categories',element: <ProtectedRoute>
-  <Categories/>
-    </ProtectedRoute>},
+    { path: 'Categories',element: <Categories/>},
     { path: 'Wishlist.',element: <ProtectedRoute>
   <Lodarwish/>
     </ProtectedRoute>},
-    { path: 'Brandes',element: <ProtectedRoute>
-  <Brandes/>
-    </ProtectedRoute>},
+    { path: 'Brandes',element: <Brandes/>},
     { path: 'ChikOut',element: <ProtectedRoute>
   <ChikOut/>
     </ProtectedRoute>},
