@@ -124,6 +124,17 @@ z-index: 55555555555;
   margin-bottom: 1rem;
   font-size: 0.875rem;
 }
+.form-notice{
+  background-color: #fef9c3;
+  color: #713f12;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.form-notice p + p{
+  margin-top: 0.25rem;
+}
 .form-btn{
   display: block;
   width: 100%;

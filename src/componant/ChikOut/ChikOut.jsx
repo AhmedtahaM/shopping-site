@@ -1,54 +1,25 @@
-import{ useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useFormik } from 'formik';
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
 import Lodar from '../../componants/lodar/lodar';
-import { cartContext } from '../../Context/cartContext/cartContext'
 
 function ChikOut() {
-      const {removeAll} = useContext (cartContext)
-    const [cartId, setCartId] = useState()
-    const{getcart ,Online }=  useContext (cartContext)
-    async function getTcart(){
-        let {data}=  await getcart()
-
-        setCartId(data. cartId);
-        }
-        
-useEffect(() => {
-    getTcart()
-}, [])
-async function remoA () {
-    await removeAll();
-
-   
-    
-     
-   }
+    // Online payment is not connected yet, so submitting only shows a notice.
+    // The cart is not cleared and no order or payment is created here.
+    const [notice, setNotice] = useState(false)
 
 
-;
-console.log(cartId)
-
-
-    const [error, setError] = useState("")
-
-
-    async  function handleChikout (values) {
-        
-const {data} = await Online(cartId,values);
-window.location=data.config.url
+    function handleChikout () {
+        setNotice(true)
     }
 
 
 
   useEffect(() =>{
-    document.title="Register"
+    document.title="Checkout"
     },[]);
 
 
 function validateAllInput(values){
-  console.log(values)
   let errors = {};
 
   let phoneRegex = /^01[0-2,5]{1}[0-9]{8}$/;
@@ -145,8 +116,11 @@ useEffect(() => {
                   {formik.errors.phone}
                 </span>)}
             </div>
-            {error ? <div className='form-alert'>{error}</div> : null}
-            <button onClick={()=>{remoA()}} type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Register</button>
+            {notice ? <div className='form-notice' role='status'>
+              <p>Online payment is not connected yet. Your cart is still saved.</p>
+              <p dir="rtl" lang="ar">الدفع الأونلاين مش متوصل لسه. السلة بتاعتك لسه محفوظة.</p>
+            </div> : null}
+            <button type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Place order</button>
             </form>
         </section>
  }
