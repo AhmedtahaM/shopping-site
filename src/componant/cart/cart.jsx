@@ -94,7 +94,7 @@ Cart Shop
     </div>
 
 {loaded && allData.length === 0 && (
-<div className="text-center text-2xl text-gray-600 py-16">السلة فاضية</div>
+<div className="text-center text-2xl text-gray-600 py-16"><p>Your cart is empty</p><p dir="rtl" lang="ar">السلة فاضية</p></div>
 )}
 {allData.length > 0 && (
 <div className="relative ">

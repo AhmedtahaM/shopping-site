@@ -47,7 +47,7 @@ nave("/Wishlist.")
         <div className="container1 bg-slate-200 ">
             <h1 className="sr-only">Wish list</h1>
             {loaded && data?.length === 0 && (
-                <div className="text-center text-2xl text-gray-600 py-16">قائمة الأمنيات فاضية</div>
+                <div className="text-center text-2xl text-gray-600 py-16"><p>Your wish list is empty</p><p dir="rtl" lang="ar">قائمة الأمنيات فاضية</p></div>
             )}
             {data?.length > 0 && (
             <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
