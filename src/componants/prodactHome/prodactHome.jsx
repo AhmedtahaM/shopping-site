@@ -60,7 +60,7 @@ export default function ProdactHome() {
         prodacte.map((product) => (
           <div className="flex flex-col h-full bg-white rounded-lg border-2 border-transparent p-2 sm:p-3 transition duration-200 hover:border-green-500 hover:shadow-xl hover:shadow-green-300" key={product._id}>
             <div className="relative">
-              <Link to={`/prodactDitals/${product._id}`} className="block">
+              <Link to={`/productDetails/${product._id}`} className="block">
                 <div className="aspect-square w-full overflow-hidden rounded bg-gray-50 flex items-center justify-center">
                   <img src={product.imageCover} alt={product.title} loading="lazy" className="w-full h-full object-contain" />
                 </div>

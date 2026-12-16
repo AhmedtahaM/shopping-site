@@ -4,7 +4,13 @@ import './App.css'
 
 
 
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import { createBrowserRouter, Navigate, RouterProvider, useParams } from "react-router-dom"
+
+// Old link: /prodactDitals/:id now goes to /productDetails/:id
+function OldProductDetailsRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/productDetails/${id}`} replace />;
+}
 
 import NotFound from './componant/notfound/Notfound';
 import Register from './componant/register/register';
@@ -48,13 +54,15 @@ let x= createBrowserRouter(
     { path: 'cart',element: <ProtectedRoute>
       <Cart/>
     </ProtectedRoute>},
-    { path: 'prodactDitals/:id',element: <PDitals/>},
+    { path: 'productDetails/:id',element: <PDitals/>},
+    { path: 'prodactDitals/:id',element: <OldProductDetailsRedirect/>},
     { path: 'cart.',element: <ProtectedRoute>
       <Lodar2/>
     </ProtectedRoute>},
 
 
-    { path: 'prodact',element: <ProdactHome/>},
+    { path: 'products',element: <ProdactHome/>},
+    { path: 'prodact',element: <Navigate to="/products" replace/>},
     { path: 'Wishlist',element: <ProtectedRoute>
 <Wishlist/>
     </ProtectedRoute>},
@@ -62,17 +70,20 @@ let x= createBrowserRouter(
     { path: 'Wishlist.',element: <ProtectedRoute>
   <Lodarwish/>
     </ProtectedRoute>},
-    { path: 'Brands',element: <Brandes/>},
-    { path: 'Brandes',element: <Brandes/>},
-    { path: 'ChikOut',element: <ProtectedRoute>
+    { path: 'brands',element: <Brandes/>},
+    { path: 'Brandes',element: <Navigate to="/brands" replace/>},
+    { path: 'checkout',element: <ProtectedRoute>
   <ChikOut/>
     </ProtectedRoute>},
+    { path: 'ChikOut',element: <Navigate to="/checkout" replace/>},
 
 
 
-    { path: 'Verfycode',element: <Verfycode/>},
+    { path: 'verify-code',element: <Verfycode/>},
+    { path: 'Verfycode',element: <Navigate to="/verify-code" replace/>},
 
-    { path: 'resitepassword',element: <Box/>},
+    { path: 'reset-password',element: <Box/>},
+    { path: 'resitepassword',element: <Navigate to="/reset-password" replace/>},
     { path: 'forget',element: <ForgotPassword/>},
     { path: 'login',element: <Login/>},
     { path: 'register',element: <Register/>},

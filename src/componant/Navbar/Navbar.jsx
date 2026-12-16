@@ -88,13 +88,13 @@ window.addEventListener(' ',changeSize)
     <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Wishlist">Wish list </NavLink>
 </li>
 <li>
-    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="prodact">Product</NavLink>
+    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="products">Product</NavLink>
 </li>
 <li>
     <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Categories">Categories</NavLink>
 </li>
 <li>
-    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="Brands">Brands</NavLink>
+    <NavLink className=" rounded  ms-1 lg:ms-0 flex-col w-auto  lg:flex  lg:mb-0 font-bold " to="brands">Brands</NavLink>
 </li>
 
 <li className="lg:ms-96  row1 flex-row">

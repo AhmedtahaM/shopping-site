@@ -12,7 +12,7 @@ let navigate =  useNavigate( )
     try {
       const { data } = await axios.post(`https://ecommerce.routemisr.com/api/v1/auth/verifyResetCode`, values);
       console.log(data)
-    navigate('/resitepassword')
+    navigate('/reset-password')
     } catch (error) {
       console.log(error)
     }
