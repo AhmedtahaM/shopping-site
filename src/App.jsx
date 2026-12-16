@@ -34,7 +34,6 @@ import Wishlist from './componant/wishlist/wishlist';
 import Lodarwish from './componants/lodar/lodarwish';
 import Brandes from './componant/brands/Brandes';
 import ChikOut from './componant/ChikOut/ChikOut';
-import Allorders from './componant/Allorders/Allorders';
 
 
 function App() {
@@ -67,9 +66,6 @@ let x= createBrowserRouter(
     { path: 'Brandes',element: <Brandes/>},
     { path: 'ChikOut',element: <ProtectedRoute>
   <ChikOut/>
-    </ProtectedRoute>},
-    { path: 'allorders',element: <ProtectedRoute>
-  <Allorders/>
     </ProtectedRoute>},
 
 
