@@ -37,7 +37,7 @@ async function noOf(){
 
 function Online (cartId ,shippingAddress){
     return axios.post(`https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}`, {shippingAddress},{
-            headers ,params:{url:"http://localhost:5173"}
+            headers ,params:{url:window.location.origin}
         }).then((data)=>window.location.href=data.data.session.url
         ).catch((error)=>error)
     }
