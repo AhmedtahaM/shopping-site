@@ -71,15 +71,15 @@ console.log(det.id)
       
       <Slider {...settings}>
                   {det.images?.map((image, index) => (
-                    <img key={index} src={image} alt={det.title ?? `Slide ${index + 1}`} loading={index === 0 ? "eager" : "lazy"} className="w-full h-72 object-contain" />
+                    <img key={index} src={image} alt={det.title ?? `Slide ${index + 1}`} loading={index === 0 ? "eager" : "lazy"} className="w-full h-[40vh] max-h-72 lg:h-72 object-contain" />
                   ))}
                 </Slider>
       </div>
-      <div className='lg:w-3/4 md:w-auto p-3'>
+      <div className='w-full lg:w-3/4 md:w-auto p-3 flex flex-col lg:block'>
       <h1 className=' text-2xl'>
         {det.title}
       </h1>
-      <p>
+      <p className="order-last">
         {det.description}
       </p>
       <div className='row1 justify-between'>
