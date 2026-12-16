@@ -27,9 +27,9 @@ function validateAllInput(values){
 
 
   if(values.phone===""){
-    errors.phone="phone is required"
+    errors.phone="Phone is required / رقم الموبايل مطلوب"
   }else if(!phoneRegex.test(values.phone)){
-    errors.phone="phone is not a valid password";
+    errors.phone="Phone must be 11 digits starting with 010, 011, 012 or 015 / رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015";
 }  
 
   if(values.city===""){
@@ -40,9 +40,9 @@ function validateAllInput(values){
   } 
 
   if(values.phone===""){
-    errors.phone="phone is required"
+    errors.phone="Phone is required / رقم الموبايل مطلوب"
   }else if(!phoneRegex.test(values.phone)){
-    errors.phone="phone is not a valid password";
+    errors.phone="Phone must be 11 digits starting with 010, 011, 012 or 015 / رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015";
 }  
 return errors
 }

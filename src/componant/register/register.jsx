@@ -55,14 +55,14 @@ let navigate= useNavigate();
         errors.password="password should be at least 8 characters long (A) &(numbers) &(a) &(#,&,%)"
       }
       if(values.rePassword===""){
-        errors.rePassword="re-password is required"
+        errors.rePassword="Please repeat the password / اكتب الباسورد تاني"
       }else if(values.rePassword!==values.password){
-        errors.rePassword="re-password is not a valid password";
+        errors.rePassword="Passwords do not match / الباسوردين مش متطابقين";
     }
       if(values.phone===""){
-        errors.phone="phone is required"
+        errors.phone="Phone is required / رقم الموبايل مطلوب"
       }else if(!phoneRegex.test(values.phone)){
-        errors.phone="phone is not a valid password";
+        errors.phone="Phone must be 11 digits starting with 010, 011, 012 or 015 / رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015";
     }  
     return errors
     }
