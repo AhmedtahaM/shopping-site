@@ -20,7 +20,7 @@ nav ul {
 }
 
 nav ul li {
-    @apply m-5
+    @apply m-2 lg:m-5
 }
 
 .active {
