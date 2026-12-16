@@ -9,19 +9,24 @@ import { cartContext } from "../../Context/cartContext/cartContext"
 import toast from "react-hot-toast"
 import { Wishcontext } from "../../Context/wishContext/wishContext"
 
-export default function ProdactHome() {
+export default function ProdactHome({ withSearch = false }) {
   const [prodacte, setProdacte] = useState([])
+  const [loaded, setLoaded] = useState(false)
+  const [query, setQuery] = useState("")
   const {setNoumber} = useContext (cartContext)
   function predact() {
     axios.get(`https://ecommerce.routemisr.com/api/v1/products`)
 
       .then((data) => setProdacte(data.data.data))
       .catch((err) => console.log(err))
-
-
+      .finally(() => setLoaded(true))
   }
 
-  console.log(prodacte)
+  // filter the products already loaded (no new API call)
+  const search = query.trim().toLowerCase()
+  const visibleProducts = search
+    ? prodacte.filter((product) => product.title.toLowerCase().includes(search))
+    : prodacte
   useEffect(() => {
 
     predact();
@@ -55,9 +60,27 @@ export default function ProdactHome() {
 
     <div className="container1">
     <h1 className="sr-only">Products</h1>
+    {withSearch && (
+      <div className="px-2 sm:px-4 pt-4">
+        <label htmlFor="product-search" className="sr-only">Search products by name</label>
+        <input
+          id="product-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search products by name / ابحث باسم المنتج"
+          className="w-full p-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 focus:outline-none focus:ring-2"
+        />
+      </div>
+    )}
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 p-2 sm:p-4">
-      {prodacte.length > 0 ? (
-        prodacte.map((product) => (
+      {!loaded ? (
+        <div className="col-span-full flex flex-col items-center py-10">
+          <Lodar/>
+          <p>Loading...</p>
+        </div>
+      ) : visibleProducts.length > 0 ? (
+        visibleProducts.map((product) => (
           <div className="flex flex-col h-full bg-white rounded-lg border-2 border-transparent p-2 sm:p-3 transition duration-200 hover:border-green-500 hover:shadow-xl hover:shadow-green-300" key={product._id}>
             <div className="relative">
               <Link to={`/productDetails/${product._id}`} className="block">
@@ -95,9 +118,8 @@ export default function ProdactHome() {
           </div>
         ))
       ) : (
-        <div className="col-span-full flex flex-col items-center py-10">
-          <Lodar/>
-          <p>Loading...</p>
+        <div className="col-span-full flex flex-col items-center py-10 text-gray-600">
+          <p>{prodacte.length === 0 ? "No products found" : "No products match your search"}</p>
         </div>
       )}
     </div>

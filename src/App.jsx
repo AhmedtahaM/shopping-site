@@ -61,7 +61,7 @@ let x= createBrowserRouter(
     </ProtectedRoute>},
 
 
-    { path: 'products',element: <ProdactHome/>},
+    { path: 'products',element: <ProdactHome withSearch/>},
     { path: 'prodact',element: <Navigate to="/products" replace/>},
     { path: 'Wishlist',element: <ProtectedRoute>
 <Wishlist/>
