@@ -21,7 +21,7 @@ export default function Slider2() {
 
   return (
     <>
-    <div className="container1 pb-8 ">
+    <div className="container1 pb-3 sm:pb-8 ">
     <div className="inear ">
       <div className=" flex lg:flex-row flex-col" >
       <div  className='container12  ' >
@@ -41,7 +41,7 @@ export default function Slider2() {
     </Slider>
 </div>
 
-  <div className=' container1 w-full md:w-96'>
+  <div className=' container1 w-full md:w-96 grid grid-cols-2 gap-2 md:block'>
 
       <div>
         <img src={img5} alt="Fresh cart offer 1" loading="lazy"/>
