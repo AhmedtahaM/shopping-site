@@ -21,7 +21,7 @@ export default function Slider2() {
 
   return (
     <>
-    <div className="container1 pb-32 ">
+    <div className="container1 pb-8 ">
     <div className="inear ">
       <div className=" flex lg:flex-row flex-col" >
       <div  className='container12  ' >

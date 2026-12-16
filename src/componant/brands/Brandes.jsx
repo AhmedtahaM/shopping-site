@@ -24,7 +24,7 @@ export default function Brandes() {
 
  <section className="textc">
 <div>
-  <h1 className=' flex flex-wrap justify-center font-bold text-5xl e pt-5'>
+  <h1 className=' flex flex-wrap justify-center font-bold text-3xl e pt-5'>
   Brands
   </h1>
 </div>
@@ -37,7 +37,7 @@ export default function Brandes() {
 <div className="container1">
     <div className="row1">
 {dat?.map((brand, index) => (
-<div key={brand._id ?? index} className="md:w-1/4 w-1/2 p-5 port" onClick={() => setSelected(index)}>
+<div key={brand._id ?? index} className="md:w-1/4 w-1/2 p-2 sm:p-3 port" onClick={() => setSelected(index)}>
 <img src={brand?.image} loading="lazy" className="rounded w-full h-auto" alt={brand?.name} />
 </div>
 ))}

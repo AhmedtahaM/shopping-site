@@ -58,21 +58,21 @@ useEffect(() => {
             {data?.length > 0 && (
             <div className="relative overflow-x-auto shadow-md sm:rounded-lg mt-10">
                 <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-                    <thead className=" text-4xl pb text-black">
+                    <thead className=" text-xl sm:text-3xl text-black">
                     <tr>
-                <th scope="col" className="px-16 py-3">
+                <th scope="col" className="px-2 sm:px-16 py-3">
                     <span className="sr-only">Image</span>
                 </th>
-                <th scope="col" className="px-6 py-3">
+                <th scope="col" className="px-2 sm:px-6 py-3">
                 My wish List
                 </th>
-                <th scope="col" className="px-6 py-3">
+                <th scope="col" className="px-2 sm:px-6 py-3">
                     
                 </th>
-                <th scope="col" className="px-6 py-3">
+                <th scope="col" className="px-2 sm:px-6 py-3">
                 
                 </th>
-                <th scope="col" className="px-6 py-3">
+                <th scope="col" className="px-2 sm:px-6 py-3">
                 
                 </th>
             </tr>
@@ -84,21 +84,21 @@ useEffect(() => {
 <td  className="p-4">
     <img src={dets.imageCover} loading="lazy" className="w-16 md:w-32 max-w-full max-h-full" alt={dets.title} />
 </td>
-<td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">
+<td className="px-2 py-3 sm:px-6 sm:py-4 font-semibold text-gray-900 dark:text-white">
     {dets.title}
 </td>
-<td className="px-6 py-4">
+<td className="px-2 py-3 sm:px-6 sm:py-4">
     <div className="flex items-center">
         
     </div>
 </td>
-<td className="px-6 py-4">
+<td className="px-2 py-3 sm:px-6 sm:py-4">
     <button onClick={()=>{remo(dets.id)}} className="font-medium text-red-600 dark:text-red-500 hover:underline">Remove</button>
 </td>
-<td className="px-6 py-4 font-semibold  text-green-500 dark:text-white">
+<td className="px-2 py-3 sm:px-6 sm:py-4 font-semibold  text-green-500 dark:text-white">
     {dets.price} EGP
 </td>
-<td className="px-6 py-4 font-semibold  text-green-500 dark:text-white">
+<td className="px-2 py-3 sm:px-6 sm:py-4 font-semibold  text-green-500 dark:text-white">
 <button type="button" onClick={() => addtoCartBtn(dets.id)}    className="text-green-700 border border-2 border-green-500   border-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-blue-500 dark:focus:ring-blue-800">add to cart</button>
 
 </td>

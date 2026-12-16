@@ -63,7 +63,7 @@ console.log(det.id)
 
 <div>
     { isVisible?   <Lodar/>  :  
-      <div className="mt-32">
+      <div className="mt-6">
       <div className='container12 '>
       
       <div className="row1 lg:flex-row md:flex-col">
@@ -86,7 +86,7 @@ console.log(det.id)
         <strong>{det.price} EGP</strong>
         <p><i className="fa-solid fa-star text-yellow-500"></i>  { det.ratingsAverage }  </p>
       </div>
-      <div>  <button type="submit" id='submit'  onClick={() => addtoCartBtn(det.id)}   className="focus:outline-none text-white w-full min-h-[2.75rem] bg-green-400 hover:bg-green-500 active:bg-green-600 focus-visible:ring-4 focus-visible:ring-green-300 font-medium rounded-lg text-sm px-5 py-3 me-2 mb-2 dark:bg-green-500 dark:hover:bg-green-500 dark:focus:ring-green-500"> + add</button> </div>
+      <div>  <button type="submit" id='submit'  onClick={() => addtoCartBtn(det.id)}   className="focus:outline-none text-white w-full sm:w-auto sm:px-10 min-h-[2.75rem] bg-green-400 hover:bg-green-500 active:bg-green-600 focus-visible:ring-4 focus-visible:ring-green-300 font-medium rounded-lg text-sm px-5 py-3 me-2 mb-2 dark:bg-green-500 dark:hover:bg-green-500 dark:focus:ring-green-500"> + add</button> </div>
       </div>
       </div>
     </div>
