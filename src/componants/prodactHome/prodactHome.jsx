@@ -54,6 +54,7 @@ export default function ProdactHome() {
   return (
 
     <div className="container1">
+    <h1 className="sr-only">Products</h1>
     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 p-2 sm:p-4">
       {prodacte.length > 0 ? (
         prodacte.map((product) => (
@@ -67,8 +68,8 @@ export default function ProdactHome() {
                   <h3 className="text-xs text-gray-500 truncate">{product.category.name}</h3>
                   <h5 className="text-sm font-semibold truncate">{product.title.split(' ').slice(0, 2).join(' ')}</h5>
                 </div>
-                <div className="flex justify-between items-center mt-1">
-                  <strong className="text-sm sm:text-base">${product.price}</strong>
+                <div className="flex justify-between items-center gap-2 mt-2">
+                  <strong className="text-sm sm:text-base">{product.price} EGP</strong>
                   <p className="flex items-center gap-1 text-sm">
                     {product.ratingsAverage}
                     <i className="fa-solid fa-star text-yellow-500"></i>
@@ -87,7 +88,7 @@ export default function ProdactHome() {
             <button
               type="button"
               onClick={() => addtoCartBtn(product.id)}
-              className="mt-3 w-full min-h-[2.5rem] py-2 px-3 rounded bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm font-medium transition focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+              className="relative z-10 mt-4 w-full min-h-[2.5rem] py-2 px-3 rounded bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm font-medium transition focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
             >
               + Add
             </button>

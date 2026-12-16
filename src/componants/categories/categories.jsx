@@ -38,12 +38,13 @@ useEffect(() => {
     { isVisible?   <Lodar/>  :  
 
     <div className=' container1'>
+      <h1 className="sr-only">Categories</h1>
       <div className="row1">
       { slid.map((category)=> 
             <div className=" lg:w-1/4 md:w-1/2 w-full p-5 prodact relative" key={category._id}>
             <div className="hover:border-green-500 hover:border-2 rounded hover:shadow-xl hover:shadow-green-300">
   <div  >
-    <img src={category.image} alt="" className='h-1002'  />
+    <img src={category.image} alt={category.name} loading="lazy" className='h-1002'  />
     <h3  className='p-10 rounded' >{category.name}</h3>
   </div>
   </div>

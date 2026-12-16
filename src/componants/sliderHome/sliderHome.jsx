@@ -65,7 +65,7 @@ useEffect(() => {
 { slid.map((category)=> 
   
   <div  key={category._id}>
-    <img src={category.image} alt="" className='h-1002'  />
+    <img src={category.image} alt={category.name} loading="lazy" className='h-1002'  />
     <h3>{category.name}</h3>
   </div>
   

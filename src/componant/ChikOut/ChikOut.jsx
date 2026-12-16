@@ -131,9 +131,9 @@ useEffect(() => {
             
                     <div className=" w-3/4 mx-auto  ">
                     <div>
-                <h3 className=' flex flex-wrap   text-4xl pt-5'>
-                register now
-                </h3>
+                <h1 className=' flex flex-wrap   text-4xl pt-5'>
+                Checkout
+                </h1>
             </div>
 
                         <div className="relative my-4">
