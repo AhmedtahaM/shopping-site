@@ -52,6 +52,16 @@ window.addEventListener(' ',changeSize)
         }
     }, [])
 
+    // header search: opens the products page with the typed words as the search
+    const [headerSearch, setHeaderSearch] = useState("")
+    function submitHeaderSearch(e) {
+        e.preventDefault()
+        const term = headerSearch.trim()
+        setMenuOpen(true)
+        setHeaderSearch("")
+        navigate(term ? `/products?q=${encodeURIComponent(term)}` : "/products")
+    }
+
     // close the phone menu after a link or button inside it is tapped
     function closeAfterTap(e) {
         if (e.target.closest('a, button')) setMenuOpen(true)
@@ -76,6 +86,15 @@ window.addEventListener(' ',changeSize)
             <div className=" row1  ps-4 lg:ps-32">
             <ul ref={menuListRef} onClick={closeAfterTap} className={menuOpen ? "hidden lg:flex " : " "}>
 
+<li className="lg:hidden w-full">
+    <form role="search" onSubmit={submitHeaderSearch} className="flex gap-2">
+        <label htmlFor="header-search" className="sr-only">Search products by name or brand</label>
+        <input id="header-search" type="search" value={headerSearch} onChange={(e) => setHeaderSearch(e.target.value)}
+            placeholder="Search products / ابحث عن منتج"
+            className="flex-1 min-w-0 p-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" />
+        <button type="submit" className="px-3 py-2 rounded-lg bg-green-500 hover:bg-green-600 text-white text-sm font-medium">Search</button>
+    </form>
+</li>
 
 {token ? <>
     <li>
