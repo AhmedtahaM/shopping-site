@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
     
 let navigate= useNavigate();
     const [error, setError] = useState("")
+    // true only after the visitor leaves the password box, until they tap it again
+    const [passwordLeft, setPasswordLeft] = useState(false)
       function handleRegister (values) {
       //call api
       axios .post ("https://ecommerce.routemisr.com/api/v1/auth/signup", values)
@@ -52,7 +54,7 @@ let navigate= useNavigate();
       if(values.password===""){
         errors.password="password is required"
       }else if(!passwordRegex.test(values.password)){
-        errors.password="password should be at least 8 characters long (A) &(numbers) &(a) &(#,&,%)"
+        errors.password="Password must be 8+ characters with an uppercase letter, a lowercase letter, a number and one symbol (@ $ ! % * ? & #). / الباسورد لازم يكون 8 حروف على الأقل، فيه حرف كبير وحرف صغير ورقم ورمز من دول: @ $ ! % * ? & #"
       }
       if(values.rePassword===""){
         errors.rePassword="Please repeat the password / اكتب الباسورد تاني"
@@ -122,8 +124,8 @@ window.addEventListener('done',allIsDone)
             </div>
             <div className="form-field">
                 <label htmlFor="password" className="form-label">password :</label>
-                <input type="password" id="password" className="form-input" name="password" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.password}/>
-                {formik.errors.password && formik.touched.password &&( <span className='form-error'>
+                <input type="password" id="password" className="form-input" name="password" placeholder="" onChange={formik.handleChange} onFocus={() => setPasswordLeft(false)} onBlur={(e) => { formik.handleBlur(e); setPasswordLeft(true) }} value={formik.values.password}/>
+                {formik.errors.password && (formik.submitCount > 0 || passwordLeft) && (<span className='form-error'>
                   {formik.errors.password}
                 </span>)}
             </div>
