@@ -112,65 +112,48 @@ useEffect(() => {
 
 <div>
     { isVisible?   <Lodar/>  :  
- <section className=" textc pb-2">
-
-            
+ <section className="form-page">
+            <h1 className="form-title">register now</h1>
 
 <form  onSubmit={formik.handleSubmit}>
-            <div className="container1">
-                <div className="row1">
-                    
-            
-                    <div className=" w-3/4 mx-auto  ">
-                    <div>
-                <h1 className=' flex flex-wrap   text-4xl pt-5'>
-                register now
-                </h1>
+            <div className="form-field">
+                <label htmlFor="name" className="form-label">userName :</label>
+                <input type="text" id="name" className="form-input" name="name" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.name}/>
+                {formik.errors.name && formik.touched.name &&( <span className='form-error'>
+                  {formik.errors.name}
+                </span>)}
             </div>
-                    <div className="relative my-4">
-                            <input type="text" id="name" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="name" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.name} />
-                            <label htmlFor="name" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">userName :</label>
-                        </div>
-                        {formik.errors.name && formik.touched.name &&( <span className='text-red-700'>
-                          {formik.errors.name}
-
-                        </span>)}
-                        <div className="relative my-4">
-                            <input type="email" id="email" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="email" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.email}/>
-                            <label htmlFor="email" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">email :</label>
-                        </div>
-                        {formik.errors.email && formik.touched.email &&( <span className='text-red-700'>
-                          {formik.errors.email}
-                          </span>)}
-                        <div className="relative my-4">
-                            <input type="password" id="password" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="password" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.password}/>
-                            <label htmlFor="password" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">password :</label>
-                        </div>
-                        {formik.errors.password && formik.touched.password &&( <span className='text-red-700'>
-                          {formik.errors.password}</span>)}
-                        <div className="relative my-4">
-                            <input type="password" id="rePassword" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="rePassword" placeholder=" "onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.rePassword}  />
-                            <label htmlFor="rePassword" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">repassword :</label>
-                        </div>
-                        {formik.errors.rePassword && formik.touched.rePassword &&( <span className='text-red-700'>
-                          {formik.errors.rePassword}
-                        </span>)}
-                        <div className="relative my-4">
-                            <input type="text" id="phone" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="phone" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.phone} />
-                            <label htmlFor="phone" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">phone :</label>
-                        </div>
-                        {formik.errors.phone && formik.touched.phone &&( <span className='text-red-700'>
-                          {formik.errors.phone}
-                        </span>)}
-                        {error ? <div className='bg-red-500 ps-3 mb-5 rounded text-black m-auto'>{error}</div> : null}
-                        <div>
-                          
-                        <button type="submit" id='submit'    className={done ? '  di focus:outline-none  divide-none  text-white  bg-green-600 hover:bg-green-500 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-500 dark:hover:bg-green-500 dark:focus:ring-green-500': "focus:outline-none text-black  bg-transparent focus:ring-4  font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2   text-black border-black  border-2 "}>Register</button>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div></form>
+            <div className="form-field">
+                <label htmlFor="email" className="form-label">email :</label>
+                <input type="email" id="email" className="form-input" name="email" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.email}/>
+                {formik.errors.email && formik.touched.email &&( <span className='form-error'>
+                  {formik.errors.email}
+                </span>)}
+            </div>
+            <div className="form-field">
+                <label htmlFor="password" className="form-label">password :</label>
+                <input type="password" id="password" className="form-input" name="password" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.password}/>
+                {formik.errors.password && formik.touched.password &&( <span className='form-error'>
+                  {formik.errors.password}
+                </span>)}
+            </div>
+            <div className="form-field">
+                <label htmlFor="rePassword" className="form-label">repassword :</label>
+                <input type="password" id="rePassword" className="form-input" name="rePassword" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.rePassword}/>
+                {formik.errors.rePassword && formik.touched.rePassword &&( <span className='form-error'>
+                  {formik.errors.rePassword}
+                </span>)}
+            </div>
+            <div className="form-field">
+                <label htmlFor="phone" className="form-label">phone :</label>
+                <input type="text" id="phone" className="form-input" name="phone" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.phone}/>
+                {formik.errors.phone && formik.touched.phone &&( <span className='form-error'>
+                  {formik.errors.phone}
+                </span>)}
+            </div>
+            {error ? <div className='form-alert'>{error}</div> : null}
+            <button type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Register</button>
+            </form>
         </section>
  }
   </div>

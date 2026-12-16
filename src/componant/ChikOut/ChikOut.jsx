@@ -120,53 +120,34 @@ useEffect(() => {
 
 <div>
     { isVisible?   <Lodar/>  :  
- <section className=" textc pb-2">
-
-            
+ <section className="form-page">
+            <h1 className="form-title">Checkout</h1>
 
 <form  onSubmit={formik.handleSubmit}>
-            <div className="container1">
-                <div className="row1">
-                    
-            
-                    <div className=" w-3/4 mx-auto  ">
-                    <div>
-                <h1 className=' flex flex-wrap   text-4xl pt-5'>
-                Checkout
-                </h1>
+            <div className="form-field">
+                <label htmlFor="details" className="form-label">details :</label>
+                <input type="text" id="details" className="form-input" name="details" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.details}/>
+                {formik.errors.details && formik.touched.details &&( <span className='form-error'>
+                  {formik.errors.details}
+                </span>)}
             </div>
-
-                        <div className="relative my-4">
-                            <input type="details" id="details" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="details" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.details}/>
-                            <label htmlFor="details" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">details :</label>
-                        </div>
-                        {formik.errors.details && formik.touched.details &&( <span className='text-red-700'>
-                          {formik.errors.details}
-                          </span>)}
-
-                        <div className="relative my-4">
-                            <input type="text" id="city" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="city" placeholder=" "onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.city}  />
-                            <label htmlFor="city" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">city :</label>
-                        </div>
-                        {formik.errors.city && formik.touched.city &&( <span className='text-red-700'>
-                          {formik.errors.city}
-                        </span>)}
-                        <div className="relative my-4">
-                            <input type="text" id="phone" className="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-green-500 focus:outline-none focus:ring-0 focus:border-green-600 peer" name="phone" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.phone} />
-                            <label htmlFor="phone" className="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-500 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">phone :</label>
-                        </div>
-                        {formik.errors.phone && formik.touched.phone &&( <span className='text-red-700'>
-                          {formik.errors.phone}
-                        </span>)}
-                        {error ? <div className='bg-red-500 ps-3 mb-5 rounded text-black m-auto'>{error}</div> : null}
-                        <div>
-                          
-                        <button  onClick={()=>{remoA()}} type="submit" id='submit'    className={done ? '  di focus:outline-none  divide-none  text-white  bg-green-600 hover:bg-green-500 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-500 dark:hover:bg-green-500 dark:focus:ring-green-500': "focus:outline-none text-black  bg-transparent focus:ring-4  font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2   text-black border-black  border-2 "}>Register</button>
-                        </div>
-                        
-                    </div>
-                </div>
-            </div></form>
+            <div className="form-field">
+                <label htmlFor="city" className="form-label">city :</label>
+                <input type="text" id="city" className="form-input" name="city" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.city}/>
+                {formik.errors.city && formik.touched.city &&( <span className='form-error'>
+                  {formik.errors.city}
+                </span>)}
+            </div>
+            <div className="form-field">
+                <label htmlFor="phone" className="form-label">phone :</label>
+                <input type="text" id="phone" className="form-input" name="phone" placeholder="" onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.phone}/>
+                {formik.errors.phone && formik.touched.phone &&( <span className='form-error'>
+                  {formik.errors.phone}
+                </span>)}
+            </div>
+            {error ? <div className='form-alert'>{error}</div> : null}
+            <button onClick={()=>{remoA()}} type="submit" id='submit' className={done ? 'form-btn' : 'form-btn form-btn-alt'}>Register</button>
+            </form>
         </section>
  }
   </div>
