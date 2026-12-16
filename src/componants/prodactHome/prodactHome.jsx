@@ -54,40 +54,47 @@ export default function ProdactHome() {
   return (
 
     <div className="container1">
-    <div className="row1 ">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 p-2 sm:p-4">
       {prodacte.length > 0 ? (
         prodacte.map((product) => (
-          <div className=" lg:w-1/4 md:w-1/2 p-5 prodact relative" key={product._id}>
-            <div className="hover:border-green-500 hover:border-2 rounded hover:shadow-xl hover:shadow-green-300">
-              <Link to={`/prodactDitals/${product._id}`}>
-                <div className="m-3 pb-10">
-                  <div className="images">
-                    <img src={product.imageCover} alt={product.title} />
-                  </div>
-                  <div>
-                    <h3>{product.category.name}</h3>
-                    <h5>{product.title.split(' ').slice(0, 2).join(' ')}</h5>
-                  </div>
-                  <div className="row1 justify-between">
-                    <div>
-                    <strong>${product.price}</strong>
-                    </div>
-                    <div>
-                    <p className=" relative"> 
-                      {product.ratingsAverage}
-                      <i className="fa-solid fa-star text-yellow-500"></i>
-                    </p>
-                    </div>
-                  </div>
+          <div className="flex flex-col h-full bg-white rounded-lg border-2 border-transparent p-2 sm:p-3 transition duration-200 hover:border-green-500 hover:shadow-xl hover:shadow-green-300" key={product._id}>
+            <div className="relative">
+              <Link to={`/prodactDitals/${product._id}`} className="block">
+                <div className="aspect-square w-full overflow-hidden rounded bg-gray-50 flex items-center justify-center">
+                  <img src={product.imageCover} alt={product.title} loading="lazy" className="w-full h-full object-contain" />
+                </div>
+                <div className="mt-2 min-h-[3.25rem]">
+                  <h3 className="text-xs text-gray-500 truncate">{product.category.name}</h3>
+                  <h5 className="text-sm font-semibold truncate">{product.title.split(' ').slice(0, 2).join(' ')}</h5>
+                </div>
+                <div className="flex justify-between items-center mt-1">
+                  <strong className="text-sm sm:text-base">${product.price}</strong>
+                  <p className="flex items-center gap-1 text-sm">
+                    {product.ratingsAverage}
+                    <i className="fa-solid fa-star text-yellow-500"></i>
+                  </p>
                 </div>
               </Link>
-              <button  onClick={()=>Addwish(product.id)}  className=" absolute right-20  bottom-16 text-2xl">   <i className="fa-solid fa-heart" /></button>
-              <button onClick={() => addtoCartBtn(product.id)} className="bg-green-500 lg:px-28 lg:py-1   md:px-40 md:ms-2 ms:px-52 sm:ms-5          py-1 btn lg:ms-4 rounded absolute text-white bottom-2"> + Add</button>
+              <button
+                type="button"
+                aria-label="Add to wishlist"
+                onClick={() => Addwish(product.id)}
+                className="absolute top-1 right-1 flex items-center justify-center h-10 w-10 rounded-full bg-white/90 shadow text-xl transition hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+              >
+                <i className="fa-solid fa-heart" />
+              </button>
             </div>
+            <button
+              type="button"
+              onClick={() => addtoCartBtn(product.id)}
+              className="mt-3 w-full min-h-[2.5rem] py-2 px-3 rounded bg-green-500 hover:bg-green-600 active:bg-green-700 text-white text-sm font-medium transition focus:outline-none focus-visible:ring-4 focus-visible:ring-green-300"
+            >
+              + Add
+            </button>
           </div>
         ))
       ) : (
-        <div>
+        <div className="col-span-full flex flex-col items-center py-10">
           <Lodar/>
           <p>Loading...</p>
         </div>

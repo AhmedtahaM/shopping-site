@@ -15,8 +15,13 @@ body{
   @apply p-1 m-auto
 }
 .container12{
-  width: 50%;
+  width: 90%;
   @apply p-1 m-auto
+}
+@media (min-width: 1024px) {
+  .container12{
+    width: 50%;
+  }
 }
 
 .row1{
